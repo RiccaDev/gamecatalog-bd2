@@ -1,0 +1,11 @@
+digraph GameCatalog {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.55, ranksep=0.9, fontname="DejaVu Sans", labelloc=t, label="GameCatalog — Modelo ER (MySQL)", fontsize=20];
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [color="#475569", fontname="DejaVu Sans", fontsize=11, dir=both, arrowtail=teetee, arrowhead=crowodot];
+  desenvolvedoras [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#94A3B8"><TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>desenvolvedoras</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · INT</TD></TR><TR><TD ALIGN="LEFT">nome · VARCHAR(100) · UNIQUE</TD></TR></TABLE> >];
+  categorias [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#94A3B8"><TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>categorias</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · INT</TD></TR><TR><TD ALIGN="LEFT">nome · VARCHAR(80) · UNIQUE</TD></TR></TABLE> >];
+  jogos [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#94A3B8"><TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>jogos</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id · INT</TD></TR><TR><TD ALIGN="LEFT">titulo · VARCHAR(150)</TD></TR><TR><TD ALIGN="LEFT">preco · DECIMAL(10,2)</TD></TR><TR><TD PORT="dev" ALIGN="LEFT"><B>FK</B> id_desenvolvedora · INT</TD></TR><TR><TD PORT="cat" ALIGN="LEFT"><B>FK</B> id_categoria · INT</TD></TR></TABLE> >];
+  {rank=same; desenvolvedoras; categorias;}
+  desenvolvedoras:e -> jogos:dev:w [label="1 : 0..N"];
+  categorias:e -> jogos:cat:w [label="1 : 0..N"];
+}
